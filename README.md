@@ -25,13 +25,13 @@ Windows-first desktop app for batch video subtitle generation with Hugging Face 
 ## Install
 
 ```powershell
-D:\anaconda3\envs\manga-llm\python.exe -m pip install -r requirements.txt
+python.exe -m pip install -r requirements.txt
 ```
 
 ## Run
 
 ```powershell
-D:\anaconda3\envs\manga-llm\python.exe -m app.main
+python.exe -m app.main
 ```
 
 ## Notes
@@ -44,26 +44,3 @@ D:\anaconda3\envs\manga-llm\python.exe -m app.main
 - If `models/whisper` exists, the app uses that local snapshot by default.
 - A local `models/whisper` snapshot must include at least `config.json`, `model.safetensors`, `tokenizer.json`, `preprocessor_config.json`, and `generation_config.json`.
 
-## Pre-download Whisper
-
-```powershell
-$base = "https://huggingface.co/openai/whisper-large-v3/resolve/main"
-$target = "D:\Audio Translator\models\whisper"
-New-Item -ItemType Directory -Force -Path $target | Out-Null
-$files = @(
-  "added_tokens.json",
-  "config.json",
-  "generation_config.json",
-  "merges.txt",
-  "model.safetensors",
-  "normalizer.json",
-  "preprocessor_config.json",
-  "special_tokens_map.json",
-  "tokenizer_config.json",
-  "tokenizer.json",
-  "vocab.json"
-)
-foreach ($name in $files) {
-  Invoke-WebRequest -Uri "$base/$name?download=true" -OutFile (Join-Path $target $name)
-}
-```
