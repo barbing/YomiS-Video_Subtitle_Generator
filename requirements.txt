@@ -1,0 +1,5 @@
+PySide6>=6.6.0
+huggingface-hub<1.0
+transformers>=4.57,<5
+accelerate>=0.26.0
+pytest>=8.0.0
